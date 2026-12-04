@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"></head><body><title>Planos cocina Bidasoa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an architect's comparison sheet for the kitchen team
+   IDEA a plan sheet with title block, scaled plans, poché walls, equipment symbols and clearance bands
+   PICTURE the two plans side by side, aisles painted by whether they reach 90 cm
+   COLOUR paper white, ink, tints by equipment type; green/amber/red only for clearances, carmine for open questions
+   TYPE IBM Plex Sans Condensed (drawing, headings, figures) + IBM Plex Sans (text)
+   LAYOUT title + finding, figure row, plans side by side, then changes, tables and open questions */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#0c0f14);--paper:light-dark(#ffffff,#151a22);--ink:light-dark(#11151c,#e6e9ee);--mute:light-dark(#5a6170,#9aa2ae);--rule:light-dark(#d8dbe1,#2a303a);--wall:light-dark(#1b2029,#cfd4dc);--inf:light-dark(#c1121f,#ff6b6b);--ok:light-dark(#1b7f3b,#4cc274);--warn:light-dark(#a66300,#f0a93b);--bad:light-dark(#c1121f,#ff6b6b);--frio:light-dark(#d9eafa,#1a3550);--frioL:light-dark(#4f86bd,#6fa3d6);--meson:light-dark(#e4e6e9,#3a404a);--agua:light-dark(#cdeee4,#123d35);--hatch:light-dark(#8a909c,#6b7280)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed",sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.2vw,48px);font-weight:700}
+h2{font-size:24px;font-weight:600;margin-bottom:12px}
+h3{font-size:19px;font-weight:600}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:16px}
+.find{margin:10px 0 0;font-size:19px;line-height:1.4;max-width:62ch}
+.go{margin:8px 0 0}.go a{font:600 16px "IBM Plex Sans Condensed",sans-serif;color:var(--ink)}@media print{.go{display:none}}
+.block{font:14px/1.4 "IBM Plex Sans Condensed",sans-serif;border:1px solid var(--ink);display:grid;grid-template-columns:auto auto;background:var(--paper)}
+.block span{padding:4px 10px;border-bottom:1px solid var(--rule)}
+.block span:nth-child(odd){color:var(--mute);border-right:1px solid var(--rule)}
+.block span:nth-last-child(-n+2){border-bottom:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:12px 16px;border-right:1px solid var(--rule)}
+.kpi:last-child{border-right:0}
+.kpi .l{font-size:14px;color:var(--mute)}
+.kpi .v{font:600 clamp(24px,2.6vw,32px)/1.1 "IBM Plex Sans Condensed",sans-serif;white-space:nowrap;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:.55em;font-weight:500;color:var(--mute)}
+.kpi .v i{font-style:normal;color:var(--mute);font-weight:400;padding:0 5px}
+.kpi .d{font-size:14px;margin-top:2px}
+.up{color:var(--ok)}.down{color:var(--bad)}
+.tools{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:18px;font-size:14px;color:var(--mute)}
+.tools label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;min-height:36px;color:var(--ink)}
+.tools input{width:18px;height:18px;accent-color:var(--ink);margin:0}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:8px}
+.sheet{margin:0;background:var(--paper);border:1px solid var(--rule);padding:14px 14px 8px}
+.sheet header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.sheet header p{margin:0;font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+.sheet svg{display:block;width:100%;min-width:380px;height:auto;margin-top:4px;font-family:"IBM Plex Sans Condensed",sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:14px;color:var(--mute);align-items:center}
+.legend>span{display:inline-flex;align-items:center}
+.legend i{display:inline-block;width:18px;height:12px;border:1px solid var(--ink);margin-right:6px}
+.sw{display:inline-block;width:18px;height:12px;margin-right:6px;border-radius:2px}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.changes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.changes li,ol.notes li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;font-size:15px}
+.lt,.mk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:700 13px "IBM Plex Sans Condensed",sans-serif;flex:none}
+.lt{background:var(--ink);color:var(--paper)}
+.mk{background:var(--inf);color:#fff}
+.legend .lt,.legend .mk{width:18px;height:18px;font-size:11px;margin-right:6px}
+.changes b{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--paper)}
+th{text-align:left;font:600 14px "IBM Plex Sans Condensed",sans-serif;color:var(--mute);border-bottom:2px solid var(--ink);padding:6px 8px}
+td{border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.chg{font-weight:600}td.no{color:var(--mute)}
+.c-ok{color:var(--ok);font-weight:600}.c-warn{color:var(--warn);font-weight:600}.c-bad{color:var(--bad);font-weight:600}.c-paso{color:var(--mute)}
+ol.notes{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.small{font-size:14px;color:var(--mute);margin:10px 0 0}
+.mt{margin-top:28px}
+svg .wall{fill:var(--wall)}
+svg .eq{stroke:var(--ink);stroke-width:1}
+svg .frio{fill:var(--frio)}
+svg .meson{fill:var(--meson)}
+svg .agua{fill:var(--agua)}
+svg .hatch{fill:url(#hatch)}
+svg .out{stroke-dasharray:6 3;stroke-width:1.3}
+svg .over{fill:none;stroke-dasharray:5 3}
+svg .gap{fill:none;stroke:var(--mute);stroke-width:.7;stroke-dasharray:2 2}
+svg .basin{fill:var(--paper);stroke:var(--ink);stroke-width:.8}
+svg .door{stroke:var(--frioL);stroke-width:2;fill:none}
+svg .lb{fill:var(--ink);font-weight:600}
+svg .lb.muted{fill:var(--mute)}
+svg .lb .di{font-weight:400;fill:var(--mute)}
+svg .halo{paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+svg .dim path{stroke:currentColor;stroke-width:.8;fill:none}
+svg .dim{color:var(--ink)}
+svg .dl{font-size:9px;fill:currentColor;paint-order:stroke;stroke:var(--paper);stroke-width:3px;font-weight:500}
+svg .wl{font-size:8.5px;fill:var(--mute)}
+svg .mkc{fill:var(--inf)}
+svg .mkt{fill:#fff;font-size:8px;font-weight:700}
+svg .ltc{fill:var(--ink)}
+svg .ltt{fill:var(--paper);font-size:8.5px;font-weight:700}
+svg .sb{fill:var(--ink)}
+svg .pp circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.3}
+svg .pp path{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round}
+svg .ais text{font-size:10px;font-weight:700;paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+svg .ais rect{stroke-width:.9;stroke-dasharray:3 2}
+svg .k-ok rect{fill:color-mix(in srgb,var(--ok) 16%,transparent);stroke:var(--ok)}svg .k-ok text{fill:var(--ok)}
+svg .k-warn rect{fill:color-mix(in srgb,var(--warn) 18%,transparent);stroke:var(--warn)}svg .k-warn text{fill:var(--warn)}
+svg .k-bad rect{fill:color-mix(in srgb,var(--bad) 16%,transparent);stroke:var(--bad)}svg .k-bad text{fill:var(--bad)}
+svg .k-paso rect{fill:color-mix(in srgb,var(--mute) 12%,transparent);stroke:var(--mute)}svg .k-paso text{fill:var(--mute)}
+svg g[data-tip]{cursor:help}
+.noaisles .ais,.nopeople .pp{display:none}
+@media(max-width:1000px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>:first-child{grid-column:1/-1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(2){border-right:0}.kpi:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+@media(max-width:860px){.plans,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.find{font-size:17px}.kpis{grid-template-columns:minmax(0,1fr)}.kpi{border-right:0;border-bottom:1px solid var(--rule)}.kpi:last-child{border-bottom:0}table{font-size:13px}th,td{padding:5px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td:first-child{font-weight:600}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400;text-align:left}.stack td:first-child::before{content:none}}
+@media print{:root{color-scheme:light}@page{size:A4 landscape;margin:7mm}body{background:#fff}.band{padding:0}.wrap{max-width:none}h1{font-size:24px}.find{font-size:12px;margin-top:3px;max-width:none}.block{font-size:10px}.block span{padding:1px 6px}.head{padding-bottom:4px;gap:10px}.kpis{margin-top:2.5mm;grid-template-columns:repeat(4,1fr)}.kpi{padding:2px 10px;border-bottom:0!important;border-right:1px solid var(--rule)!important}.kpi:last-child{border-right:0!important}.kpi .l,.kpi .d{font-size:9.5px}.kpi .v{font-size:16px}.tools{display:none}.plans{grid-template-columns:1fr 1fr;margin-top:2.5mm;gap:5mm}.sheet{padding:3px 8px 2px;border-color:#ccc}.sheet h3{font-size:13px}.sheet header{padding-bottom:2px}.sheet header p{font-size:10px}.sheet svg{max-height:122mm;min-width:0;margin-top:0}.legend{margin-top:1.5mm;font-size:9.5px;gap:2px 14px}.legend i,.sw{width:14px;height:10px}.legend .lt,.legend .mk{width:14px;height:14px;font-size:9px}.tables{break-before:page}.grid3{grid-template-columns:1fr 1.25fr 1fr;gap:6mm}h2{font-size:16px;margin-bottom:4px}table{font-size:10px;line-height:1.3}th{font-size:10px;padding:2px 4px}td{padding:2px 4px}.changes li,ol.notes li{font-size:10.5px;grid-template-columns:20px 1fr}.lt,.mk{width:16px;height:16px;font-size:9px}.changes,ol.notes{gap:4px}.small{font-size:9.5px}.mt{margin-top:10px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Distribución de la cocina: actual y propuesta</h1>
+      <p class="find" id="find"></p>
+      <p class="go"><a href="maqueta-3d.html">Ver la cocina en 3D →</a></p>
+    </div>
+    <div class="block">
+      <span>Origen</span><span>Bocetos ① y ② de Claudia, con sus correcciones</span>
+      <span>Unidad</span><span>cm · escala gráfica en cada plano</span>
+      <span>Fecha</span><span>4 dic 2026</span>
+    </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="tools">
+    <label><input type="checkbox" id="tAis" checked>Pasillos coloreados</label>
+    <label><input type="checkbox" id="tPp" checked>Personas trabajando</label>
+    <span>Pasa el cursor sobre un equipo para ver su medida y superficie.</span>
+  </div>
+
+  <div class="plans" id="plans">
+    <figure class="sheet">
+      <header><h3>Actual (boceto ①)</h3><p>Mesones dobles al centro, mesón blanco al fondo</p></header>
+      <div class="scroll"><svg id="p1" role="img" aria-label="Distribución actual de la cocina"></svg></div>
+    </figure>
+    <figure class="sheet">
+      <header><h3>Propuesta de Claudia (boceto ②)</h3><p>Isla al centro, mesón doble frío al fondo</p></header>
+      <div class="scroll"><svg id="p2" role="img" aria-label="Propuesta de transformación de la cocina"></svg></div>
+    </figure>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:var(--frio)"></i>Frío (línea azul: lado de las puertas)</span>
+    <span><i style="background:var(--meson)"></i>Mesón o mesa</span>
+    <span><i style="background:var(--agua)"></i>Lavado</span>
+    <span><i style="background:repeating-linear-gradient(45deg,var(--hatch) 0 1px,transparent 1px 5px)"></i>Pilar o ducto</span>
+    <span><i style="border-style:dashed;background:none"></i>En altura o que sale</span>
+    <span><span class="sw" style="background:color-mix(in srgb,var(--ok) 30%,transparent);border:1px dashed var(--ok)"></span>Pasillo de 90 cm o más</span>
+    <span><span class="sw" style="background:color-mix(in srgb,var(--warn) 30%,transparent);border:1px dashed var(--warn)"></span>60 a 89 cm</span>
+    <span><span class="sw" style="background:color-mix(in srgb,var(--bad) 30%,transparent);border:1px dashed var(--bad)"></span>Menos de 60</span>
+    <span><span class="lt">A</span>Cambio</span>
+  </div>
+</div></section>
+
+<section class="band tables"><div class="wrap grid3">
+  <div>
+    <h2>Qué cambia</h2>
+    <ol class="changes" id="changes"></ol>
+    <h2 class="mt">Confirmado con Claudia</h2>
+    <ol class="notes" id="notes"></ol>
+  </div>
+  <div>
+    <h2>Equipos</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Equipo</th><th>Medida</th><th>Actual</th><th>Propuesta</th></tr></thead>
+      <tbody id="eqrows"></tbody>
+    </table></div>
+  </div>
+  <div>
+    <h2>Pasillos</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Entre</th><th class="n">Actual</th><th class="n">Propuesta</th></tr></thead>
+      <tbody id="airows"></tbody>
+    </table></div>
+    <p class="small">Referencia habitual en cocinas profesionales: unos 90 cm para trabajar con paso detrás y 120 cm donde se cruzan dos personas. Sin ≈, medida de Claudia; con ≈, calculada sobre el plano. La isla no tiene cota de izquierda a derecha, así que sus pasillos laterales son aproximados.</p>
+  </div>
+</div></section>
+
+<script>
+{
+const W=366,H=456,T=8,yb=x=>H;
+const BASE=[
+ {n:['Lavadero doble'],x:0,y:0,w:140,h:61,t:'agua',d:'140 × 61',sink:2},
+ {n:['Frío','postres'],x:140,y:0,w:67,h:66,t:'frio',d:'67 × 66',front:'b',doors:1},
+ {n:['Frío','desayuno'],x:300,y:0,w:66,h:67,t:'frio',d:'66 × 67',front:'l',doors:1},
+ {n:['43,5'],x:300,y:67,w:66,h:43.5,t:'hatch',halo:1,tip:'Pilar o ducto, 43,5 cm'},
+ {n:['Congelador','helados'],x:309,y:110.5,w:57,h:54,t:'frio',d:'57 × 54',front:'l',doors:1},
+ {n:['Frío 4 puertas','C.F.'],x:296,y:164.5,w:70,h:119,t:'frio',d:'70 × 119',front:'l',doors:4},
+ {n:['vacío 24'],x:305,y:283.5,w:61,h:24,t:'gap',tip:'Espacio vacío 24 a 26 cm'},
+ {n:['Mesón arrocera y horno'],x:305,y:307.5,w:61,h:140,t:'meson',d:'61 × 140',rot:1,work:1},
+ {n:['Lava-','manos'],x:25,y:414,w:34,h:40,t:'agua',d:'34×40'},
+ {x:0,y:430,w:25,h:25,t:'hatch',tip:'Pilar'}
+];
+const PLANS={
+ p1:{els:[
+  {n:['Mesa larga'],x:0,y:123,w:41,h:147,t:'meson',d:'41 × 147',rot:1,dy:28,work:1},
+  {n:['Mesón doble pastelería','sale de la cocina'],x:41,y:126,w:137,h:70,t:'meson out',d:'137 × 70',work:1,lt:'D'},
+  {n:['Mesón doble frío','C.F. mármol'],x:41,y:196,w:151,h:80,t:'frio',d:'151 × 80',work:1},
+  {n:['Mesón blanco'],x:74,y:390,w:141,h:60,t:'meson',d:'141 × 60',dy:-7,work:1},
+  {n:['Estante alto · h 157'],x:74,y:436,w:141,h:14,t:'over',halo:1},
+  {n:['Estante 50'],x:0,y:140,w:18,h:50,t:'over',rot:1,halo:1,d:''}
+ ],dims:[['src',22,61,22,123,'62'],['src',0,381,305,381,'305']],
+ aisles:[[41,61,99,65,'65'],[178,164.5,118,31.5,'≈118'],[192,196,104,80,'≈104'],[74,276,118,114,'116'],[215,390,90,57.5,'90']],
+ marks:[],people:[[136,95],[78,302],[160,302],[113,366],[287,330]]},
+ p2:{els:[
+  {n:['Mesón blanco'],x:0,y:125,w:60,h:141,t:'meson',d:'141 × 60',rot:1,work:1,lt:'A'},
+  {n:['Isla (mesa larga)'],x:129.5,y:125,w:41,h:147,t:'meson',d:'147 × 41',rot:1,work:1,lt:'B'},
+  {n:['Mesón doble frío','C.F. mármol'],x:70,y:370,w:151,h:80,t:'frio',d:'151 × 80',work:1,lt:'C'},
+  {n:['Estante 50'],x:0,y:140,w:18,h:50,t:'over',rot:1,halo:1}
+ ],dims:[],
+ aisles:[[129.5,66,41,59,'59','paso'],[60,125,69.5,141,'≈70'],[170.5,164.5,125.5,107.5,'≈126'],[129.5,272,41,98,'≈98'],[221,370,84,77.5,'≈84']],
+ marks:[],people:[[95,150],[192,215],[110,356],[180,356],[287,330]]}
+};
+const CHANGES=[
+ ['A','Mesón blanco','pasa del muro del fondo al muro izquierdo, bajo el lavadero.'],
+ ['B','Mesa larga','deja el muro izquierdo y pasa al centro como isla, a 59 cm del frío postres.'],
+ ['C','Mesón doble frío C.F. mármol','sale del centro y se apoya en el muro del fondo.'],
+ ['D','Mesón doble pastelería','sale de la cocina; su lugar queda como piso libre.']
+];
+const EQ=[
+ ['Lavadero doble','140 × 61','Muro superior','Igual'],
+ ['Frío postres','67 × 66','Muro superior','Igual'],
+ ['Frío desayuno','66 × 67','Esquina superior derecha','Igual'],
+ ['Congelador helados','57 × 54','Muro derecho','Igual'],
+ ['Frío 4 puertas C.F.','70 × 119','Muro derecho','Igual'],
+ ['Mesón arrocera y horno','61 × 140','Muro derecho, hasta el fondo','Igual'],
+ ['Mesón doble pastelería','137 × 70','Centro','Sale de la cocina'],
+ ['Mesón doble frío C.F. mármol','151 × 80','Centro','Muro del fondo'],
+ ['Mesón blanco','141 × 60','Muro del fondo','Muro izquierdo'],
+ ['Mesa larga','41 × 147','Muro izquierdo','Isla al centro'],
+ ['Estante alto','altura 157','Sobre el mesón blanco','No aparece'],
+ ['Estante','50','Muro izquierdo','Igual'],
+ ['Lavamanos','34 × 40','Esquina inferior izquierda','Igual']
+];
+const AI=[
+ ['Lavadero o frío postres y el mesón del centro','65','59 pasadizo'],
+ ['Mesón del centro y frío 4 puertas','≈104','≈126'],
+ ['Mesón blanco y mesón del centro','116','≈70'],
+ ['Isla y mesón doble frío','','≈98'],
+ ['Mesón del fondo y mesón arrocera','90','≈84']
+];
+const NOTES=[
+ 'El frío postres va pegado al lavadero doble, sin espacio entre ambos.',
+ 'El muro del fondo es recto: las medidas de fondo cambian (456, 453, 447) porque los fríos y mesones tienen anchos distintos.',
+ 'Estante alto a 157 cm de altura, del largo del mesón blanco.',
+ 'La isla queda ubicada como en el boceto de la propuesta.',
+ 'Pasaplatos al comedor y puerta al comedor (85 cm, abre hacia adentro) en su lugar.'
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=s=>parseFloat(String(s).replace(/[^\d,.]/g,'').replace(',','.'));
+const kind=(v,paso)=>paso?'paso':num(v)>=90?'ok':num(v)>=60?'warn':'bad';
+const m2=v=>(v/10000).toLocaleString('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2});
+function label(e){
+ if(!e.n)return '';
+ const rot=!!e.rot,d=e.d||'',aw=(rot?e.h:e.w)-6;
+ const maxc=Math.max(...e.n.map(l=>l.length),d.length);
+ const fs=Math.min(10,aw/(maxc*0.52));
+ const n=e.n.length+(d?1:0),lh=fs*1.2;
+ const cx=e.x+e.w/2,cy=e.y+e.h/2+(e.dy||0),y0=cy-(n-1)*lh/2;
+ let t=e.n.map((l,i)=>`<tspan x="${cx}" y="${(y0+i*lh).toFixed(1)}">${esc(l)}</tspan>`).join('');
+ if(d)t+=`<tspan x="${cx}" y="${(y0+e.n.length*lh).toFixed(1)}" class="di">${esc(d)}</tspan>`;
+ const cls=e.t==='gap'?'wl':'lb'+(e.halo?' halo':'')+(e.ghost?' muted':'');
+ return `<text class="${cls}" font-size="${fs.toFixed(1)}" text-anchor="middle" dominant-baseline="central"${rot?` transform="rotate(-90 ${cx} ${cy})"`:''}>${t}</text>`;
+}
+function sink(e){
+ let s='';const k=e.sink,pad=8,bw=(e.w-pad*(k+1))/k;
+ for(let i=0;i<k;i++)s+=`<rect class="basin" x="${e.x+pad+i*(bw+pad)}" y="${e.y+11}" width="${bw}" height="20" rx="4"/><circle class="basin" cx="${e.x+pad+i*(bw+pad)+bw/2}" cy="${e.y+21}" r="1.6"/>`;
+ return s;
+}
+function doors(e){
+ const k=e.doors;let d='';
+ if(e.front==='b'){const y=e.y+e.h-2.5;d=`M${e.x+3} ${y}H${e.x+e.w-3}`;for(let i=1;i<k;i++)d+=`M${e.x+i*e.w/k} ${y}v-6`;}
+ else{const x=e.x+2.5;d=`M${x} ${e.y+3}V${e.y+e.h-3}`;for(let i=1;i<k;i++)d+=`M${x} ${e.y+i*e.h/k}h7`;}
+ return `<path class="door" d="${d}"/>`;
+}
+const mark=(x,y,n)=>`<g><circle class="mkc" cx="${x}" cy="${y}" r="6.5"/><text class="mkt" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${n}</text></g>`;
+const letter=(x,y,n)=>`<g><circle class="ltc" cx="${x}" cy="${y}" r="6.5"/><text class="ltt" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${n}</text></g>`;
+const person=([x,y])=>`<g class="pp"><title>Persona trabajando</title><circle cx="${x}" cy="${y-7}" r="3.6"/><path d="M${x} ${y-3}v9M${x-5} ${y}h10M${x} ${y+6}l-4 7M${x} ${y+6}l4 7"/></g>`;
+function el(e){
+ const name=e.tip||(e.n?e.n.join(' '):'');
+ const tip=e.d?`${name}: ${e.d} cm · ${m2(e.w*e.h)} m²`:name;
+ let s=`<g data-tip><title>${esc(tip)}</title><rect class="${e.t==='gap'?'gap':'eq '+e.t}" x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}"/>`;
+ if(e.sink)s+=sink(e);
+ if(e.doors)s+=doors(e);
+ s+=label(e.sink?{...e,y:e.y+33,h:e.h-33}:e);
+ if(e.lt)s+=letter(e.x+9,e.y+9,e.lt);
+ if(e.note)s+=mark(e.x+e.w-8,e.y+8,e.note);
+ return s+'</g>';
+}
+function dim([k,x1,y1,x2,y2,l]){
+ const v=x1===x2;
+ const tick=v?`M${x1-3} ${y1}h6M${x2-3} ${y2}h6`:`M${x1} ${y1-3}v6M${x2} ${y2-3}v6`;
+ const t=v?`<text class="dl" x="${x1-3}" y="${(y1+y2)/2}" text-anchor="middle" transform="rotate(-90 ${x1-3} ${(y1+y2)/2})">${esc(l)}</text>`
+          :`<text class="dl" x="${(x1+x2)/2}" y="${y1-3}" text-anchor="middle">${esc(l)}</text>`;
+ return `<g class="dim"><path d="M${x1} ${y1}L${x2} ${y2}${tick}"/>${t}</g>`;
+}
+function aisle([x,y,w,h,v,paso]){
+ const k=kind(v,paso),cx=x+w/2,cy=y+h/2,rot=h>w*1.6&&w<50;
+ const tip=paso?`Pasadizo de ${v} cm: no se trabaja ahí`:`Pasillo de ${v} cm`;
+ return `<g class="ais k-${k}"><title>${esc(tip)}</title><rect x="${x}" y="${y}" width="${w}" height="${h}"/><text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central"${rot?` transform="rotate(-90 ${cx} ${cy})"`:''}>${esc(v)}${paso?' paso':''}</text></g>`;
+}
+function walls(){
+ const r=(x,y,w,h)=>`<rect class="wall" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+ let s=r(-T,-T,231+T,T)+r(300,-T,W+T-300,T)+r(W,-T,T,yb(W)+2*T);
+ s+=`<polygon class="wall" points="${-T},${yb(-T)} ${W+T},${yb(W+T)} ${W+T},${yb(W+T)+T} ${-T},${yb(-T)+T}"/>`;
+ s+=r(-T,-T,T,200+T)+r(-T,318,T,10)+r(-T,413,T,H-413+T);
+ s+=`<rect x="${-T}" y="200" width="${T}" height="118" fill="var(--paper)" stroke="var(--wall)" stroke-width=".8"/><path d="M${-T/2} 200v118" stroke="var(--wall)" stroke-width=".8"/>`;
+ s+=`<path d="M0 413L0 328M0 328A85 85 0 0 1 85 413" fill="none" stroke="var(--mute)" stroke-width=".6" stroke-dasharray="2 2"/>`;
+ s+=`<text class="wl" x="-14" y="259" text-anchor="middle" transform="rotate(-90 -14 259)">Pasaplatos al comedor</text>`;
+ s+=`<text class="wl" x="-14" y="370" text-anchor="middle" transform="rotate(-90 -14 370)">Puerta al comedor 85</text>`;
+ s+=dim(['src',231,-15,300,-15,'69 (pasada)']);
+ s+=`<g transform="translate(0 ${H+22})"><rect class="sb" x="0" y="0" width="50" height="4"/><rect x="50" y="0" width="50" height="4" fill="none" stroke="var(--ink)" stroke-width=".8"/>`+
+    [0,50,100].map(v=>`<text class="wl" x="${v}" y="14" text-anchor="middle">${v}</text>`).join('')+`<text class="wl" x="106" y="5">cm</text>`+
+    `<text class="wl" x="${W}" y="5" text-anchor="end">Ancho ≈366 · fondo 456</text></g>`;
+ return s;
+}
+function draw(id){
+ const p=PLANS[id],svg=document.getElementById(id);
+ svg.setAttribute('viewBox',`-30 -28 ${W+T+36} ${H+T+60}`);
+ svg.innerHTML=`<defs><pattern id="hatch-${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--paper)"/><path d="M0 0v6" stroke="var(--hatch)" stroke-width="1.2"/></pattern></defs>`+
+  p.aisles.map(aisle).join('')+walls()+BASE.concat(p.els).map(el).join('').replaceAll('url(#hatch)',`url(#hatch-${id})`)+p.dims.map(dim).join('')+p.people.map(person).join('')+p.marks.map(m=>mark(...m)).join('');
+ svg.querySelectorAll('.hatch').forEach(r=>r.style.fill=`url(#hatch-${id})`);
+}
+draw('p1');draw('p2');
+const room=W*(H+yb(W))/2;
+const stats=id=>{const els=BASE.concat(PLANS[id].els),floor=els.filter(e=>!['over','gap','out'].includes(e.t));
+ const occ=floor.reduce((a,e)=>a+e.w*e.h,0),work=els.filter(e=>e.work).reduce((a,e)=>a+e.w*e.h,0);
+ const aisles=PLANS[id].aisles.filter(a=>!a[5]).map(a=>num(a[4]));
+ return {free:room-occ,work,people:PLANS[id].people.length,min:Math.min(...aisles)};};
+const A=stats('p1'),B=stats('p2');
+const sgn=v=>(v>0?'+':'−')+m2(Math.abs(v));
+const K=[
+ ['Piso libre',`${m2(A.free)}<i>→</i>${m2(B.free)} <small>m²</small>`,B.free-A.free,`${sgn(B.free-A.free)} m² en la propuesta`],
+ ['Superficie de mesón',`${m2(A.work)}<i>→</i>${m2(B.work)} <small>m²</small>`,B.work-A.work,`${sgn(B.work-A.work)} m² en la propuesta`],
+ ['Personas trabajando',`${A.people}<i>→</i>${B.people}`,B.people-A.people,'la misma dotación'],
+ ['Pasillo de trabajo más angosto',`${A.min}<i>→</i>${B.min} <small>cm</small>`,0,'los dos bajo 90; sin contar el pasadizo']
+];
+document.getElementById('kpis').innerHTML=K.map(([l,v,d,t])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d ${d>0?'up':d<0?'down':''}">${esc(t)}</div></div>`).join('');
+document.getElementById('find').textContent=`La propuesta libera ${m2(B.free-A.free)} m² de piso, justo lo que ocupaba el mesón doble pastelería que sale, y el pasillo frente al frío 4 puertas pasa de ≈104 a ≈126 cm, con la misma dotación de 5 personas. A cambio, la cocina pierde esa misma superficie de mesón y el pasillo junto al mesón blanco baja de 116 a ≈70 cm.`;
+document.getElementById('changes').innerHTML=CHANGES.map(([l,n,t])=>`<li><span class="lt">${l}</span><span><b>${esc(n)}</b> ${esc(t)}</span></li>`).join('');
+document.getElementById('eqrows').innerHTML=EQ.map(r=>{
+ const out=r[3]==='No aparece'||r[3]==='Sale de la cocina',same=r[3]==='Igual';
+ return `<tr><td data-l="Equipo">${esc(r[0])}</td><td class="n" data-l="Medida">${esc(r[1])}</td><td data-l="Actual">${esc(r[2])}</td><td data-l="Propuesta" class="${out?'no':same?'':'chg'}">${esc(r[3])}</td></tr>`}).join('');
+const cell=v=>v?`<td class="n c-${kind(v,/pasadizo/.test(v))}">${esc(v)}</td>`:'<td class="n no">—</td>';
+document.getElementById('airows').innerHTML=AI.map(r=>`<tr><td>${esc(r[0])}</td>${cell(r[1])}${cell(r[2])}</tr>`).join('');
+document.getElementById('notes').innerHTML=NOTES.map((t,i)=>`<li><span class="mk">${i+1}</span><span>${esc(t)}</span></li>`).join('');
+const plans=document.getElementById('plans');
+document.getElementById('tAis').addEventListener('change',e=>plans.classList.toggle('noaisles',!e.target.checked));
+document.getElementById('tPp').addEventListener('change',e=>plans.classList.toggle('nopeople',!e.target.checked));
+}
+</script>
+</body></html>
