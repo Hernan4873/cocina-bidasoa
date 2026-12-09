@@ -125,8 +125,21 @@ ol.ch3 li{display:grid;grid-template-columns:1.7em 1fr;gap:.5em;line-height:1.3}
 .bars span{font-size:1em;white-space:nowrap}
 .bars i{display:flex;align-items:center;height:1.75em;background:var(--ink);border-radius:0 .25em .25em 0;color:#fff;font:700 .95em var(--head);font-style:normal;padding-left:.6em;transform-origin:left;animation:grow .7s both cubic-bezier(.2,.7,.2,1)}
 .bars i.top{background:var(--inf)}
+.bw{display:flex;align-items:center;gap:.6em}.bw i{flex:none}.bw em{font:700 1em var(--head);font-style:normal;color:var(--ink);white-space:nowrap}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes grow{from{transform:scaleX(0)}}
+/* equipos */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:2.6em;margin-top:1.3em;align-content:start}
+.area h3{font:700 1.5em var(--head);margin:0;padding-bottom:.35em;border-bottom:.18em solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:1em;flex-wrap:wrap}
+.area h3 span{font-size:.62em;color:var(--mute);font-weight:700}
+.area.cf h3{color:var(--inf);border-color:var(--inf)}
+.area .fl{font:700 .8em var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:.9em 0 .25em}
+.area ul{list-style:none;margin:0;padding:0}
+.area li{padding:.32em 0;border-bottom:1px solid var(--rule);font-size:1.08em}
+.area li b{display:inline-block;min-width:1.6em;font-family:var(--head)}
+.area .tot{margin-top:.8em;font-size:1.1em}.area .tot b{font:700 2.2em/1 var(--head);margin-right:.15em}
+.area.cf .tot b{color:var(--inf)}
+.verdict{margin:1.4em 0 0;font-size:1.25em;line-height:1.35;max-width:46em;border-left:.25em solid var(--inf);padding-left:.8em;font-weight:600}
 svg .wall{fill:var(--wall)}
 svg .eq{stroke:var(--ink);stroke-width:1}
 svg .frio{fill:var(--frio)}
@@ -175,7 +188,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
  h1{font-size:2.6em}h2{font-size:1.75em}.lead{font-size:1.1em}.when{font-size:4.5em}
  .body{flex-direction:column;gap:1.4em}
  .plan svg{width:100%;height:auto;flex:none}
- .steps,.ask{grid-template-columns:1fr;gap:1.2em}.or{grid-column:auto;margin:0}
+ .steps,.ask,.cols2{grid-template-columns:1fr;gap:1.2em}.or{grid-column:auto;margin:0}
  .nav{display:none}.src{margin-top:1.2em}
  .big{flex:none}.big .n{font-size:5.4em}.duo .n{font-size:2.2em}.bars span{white-space:normal;font-size:.92em}
  .stage{flex:none;height:62vh;max-height:520px;min-height:340px}.side3{flex:none;font-size:1em}.hint{right:12px}.lab{font-size:11px;padding:1px 4px}
@@ -200,19 +213,44 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
   <h2>Del cuarto frío salen más de 100 platos al día</h2>
   <div class="body">
     <div class="big">
-      <div><div class="n">3.067</div><p><b>platos del cuarto frío</b> vendidos en el restaurant en noviembre.</p></div>
+      <div><div class="n">3.067</div><p><b>platos del cuarto frío</b> vendidos en el restaurant en noviembre, por <b>$45,9 millones</b> de venta neta.</p></div>
       <div class="duo">
-        <div><div class="n">102</div><p>platos al día en promedio</p></div>
+        <div><div class="n">102</div><p>platos al día, unos $1,5 millones diarios</p></div>
         <div><div class="n">32,5 %</div><p>de los platos de comida del restaurant</p></div>
       </div>
-      <p style="font-size:.92em;color:var(--mute);margin:0">Como referencia, en el mismo mes salieron 1.591 postres (53 al día): el cuarto frío hace casi el doble.</p>
+      <p style="font-size:.92em;color:var(--mute);margin:0">Como referencia, en el mismo mes salieron 1.591 postres por $8,9 millones: el cuarto frío hace casi el doble de platos y vende 5 veces más.</p>
     </div>
     <div class="chart">
-      <h3>Los 8 platos más vendidos del cuarto frío · unidades en noviembre</h3>
-      <div class="bars"><span>Gyoza Bidasoa</span><i class="top" style="width:100.0%;animation-delay:0ms">225</i><span>Ceviche a la peruana</span><i style="width:91.1%;animation-delay:60ms">205</i><span>Degustación de locos</span><i style="width:90.7%;animation-delay:120ms">204</i><span>Machas a la parmesana</span><i style="width:80.4%;animation-delay:180ms">181</i><span>Ensalada pollo camarón</span><i style="width:73.3%;animation-delay:240ms">165</i><span>Gunkan pesca del día</span><i style="width:72.0%;animation-delay:300ms">162</i><span>Ensalada filete oriental</span><i style="width:66.7%;animation-delay:360ms">150</i><span>Pulpo al olivo</span><i style="width:65.8%;animation-delay:420ms">148</i></div>
+      <h3>Los 8 platos más vendidos del cuarto frío · unidades y venta neta en noviembre</h3>
+      <div class="bars"><span>Gyoza Bidasoa</span><div class="bw"><i class="top" style="width:78.0%;animation-delay:0ms">225</i><em>$2,6 M</em></div><span>Ceviche a la peruana</span><div class="bw"><i style="width:71.1%;animation-delay:60ms">205</i><em>$3,3 M</em></div><span>Degustación de locos</span><div class="bw"><i style="width:70.7%;animation-delay:120ms">204</i><em>$4,4 M</em></div><span>Machas a la parmesana</span><div class="bw"><i style="width:62.7%;animation-delay:180ms">181</i><em>$2,7 M</em></div><span>Ensalada pollo camarón</span><div class="bw"><i style="width:57.2%;animation-delay:240ms">165</i><em>$2,5 M</em></div><span>Gunkan pesca del día</span><div class="bw"><i style="width:56.2%;animation-delay:300ms">162</i><em>$2,3 M</em></div><span>Ensalada filete oriental</span><div class="bw"><i style="width:52.0%;animation-delay:360ms">150</i><em>$2,4 M</em></div><span>Pulpo al olivo</span><div class="bw"><i style="width:51.3%;animation-delay:420ms">148</i><em>$2,4 M</em></div></div>
     </div>
   </div>
-  <p class="src">Fuente: FNS, Gastro › Ventas Recetas, noviembre 2026, punto de venta Restaurant Bidasoa. El gráfico suma también Eventos. Cruzado con el detalle de 3.765 tiquets: diferencia menor al 0,5 %.</p>
+  <p class="src">Fuente: FNS, Gastro › Ventas Recetas, noviembre 2026, punto de venta Restaurant Bidasoa. El gráfico suma también Eventos. Montos en venta neta, sin IVA. Cruzado con el detalle de 3.765 tiquets: diferencia menor al 0,5 %.</p>
+</section>
+
+<section class="slide" id="seq">
+  <p class="kick">Situación actual · Equipos de cada área</p>
+  <h2>Pastelería tiene más equipos y su propio cuarto de producción</h2>
+  <div class="cols2">
+    <div class="area">
+      <h3>Pastelería <span>1.591 postres · $8,9 M</span></h3>
+      <p class="fl">Piso 1</p>
+      <ul><li><b>2</b> visicooler</li><li><b>1</b> mesón grande central con estante y divisiones</li><li><b>1</b> lavadero doble</li><li><b>1</b> congelador para helados</li></ul>
+      <p class="fl">Piso −1</p>
+      <ul><li><b>1</b> cuarto de producción de pastelería</li><li><b>2</b> fríos 4 puertas</li><li><b>1</b> visicooler</li></ul>
+      <div class="tot"><b>8</b> equipos y un cuarto propio</div>
+    </div>
+    <div class="area cf">
+      <h3>Cuarto frío <span>3.067 platos · $45,9 M</span></h3>
+      <p class="fl">Piso 1</p>
+      <ul><li><b>1</b> mesón central, mesa de mármol</li><li><b>1</b> frío 4 puertas</li></ul>
+      <p class="fl">Piso −1</p>
+      <ul><li><b>1</b> frío 4 puertas</li></ul>
+      <div class="tot"><b>3</b> equipos</div>
+    </div>
+  </div>
+  <p class="verdict">El cuarto frío hace casi el doble de platos que pastelería con menos de la mitad de los equipos.</p>
+  <p class="src">Equipos según Claudia, diciembre 2026. Platos y venta neta sin IVA de FNS, noviembre 2026, Restaurant Bidasoa.</p>
 </section>
 
 <section class="slide" id="s2">
@@ -340,7 +378,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
   <span class="t">Proyecto cocina cuarto frío 2027</span>
   <button id="full" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
   <button id="prev" aria-label="Anterior">‹</button>
-  <span class="c" id="count">1 / 7</span>
+  <span class="c" id="count">1 / 8</span>
   <button id="next" aria-label="Siguiente">Siguiente ›</button>
 </nav>
 
