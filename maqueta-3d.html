@@ -77,15 +77,15 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <section class="band"><div class="wrap">
   <div class="head">
     <div>
-      <h1>La cocina en 3D: actual y propuesta</h1>
-      <p class="find">Al sacar el mesón doble pastelería, la propuesta libera 0,96 m² de piso y mueve tres mesones; el pasillo junto al mesón blanco queda en ≈70 cm. La maqueta ya tiene las terminaciones que se ven en las fotos de la cocina.</p>
+      <h1>La cocina en 3D: actual y propuestas</h1>
+      <p class="find">Al sacar el mesón doble pastelería, la propuesta libera 0,96 m² de piso y mueve tres mesones; el pasillo junto al mesón blanco queda en ≈70 cm. La opción C saca la mesa larga en su lugar y corre los mesones dobles al muro: el pasillo frente al frío 4 puertas queda en ≈145 cm. La maqueta ya tiene las terminaciones que se ven en las fotos de la cocina.</p>
     </div>
     <a href="plano-2d.html">Plano 2D con medidas →</a>
   </div>
 
   <div class="bar">
     <div class="seg big" role="group" aria-label="Distribución">
-      <button id="bA" aria-pressed="true">Actual</button><button id="bB" aria-pressed="false">Propuesta de Claudia</button>
+      <button id="bA" aria-pressed="true">Actual</button><button id="bB" aria-pressed="false">Propuesta de Claudia</button><button id="bC" aria-pressed="false">Opción C</button>
     </div>
     <div class="seg" role="group" aria-label="Vista">
       <button data-v="general" aria-pressed="true">Vista general</button><button data-v="planta" aria-pressed="false">Planta</button><button data-v="puerta" aria-pressed="false">Desde la puerta</button>
@@ -149,12 +149,18 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       </ul>
     </div>
     <div>
-      <h2>Qué cambia en la propuesta</h2>
+      <h2>Qué cambia en la propuesta de Claudia</h2>
       <ol class="ch">
         <li><span class="lt">A</span><span><b>Mesón blanco</b> pasa del muro del fondo al muro izquierdo, bajo el lavadero.</span></li>
         <li><span class="lt">B</span><span><b>Mesa larga</b> pasa al centro como isla, a 59 cm del frío postres.</span></li>
         <li><span class="lt">C</span><span><b>Mesón doble frío C.F. mármol</b> sale del centro y se apoya en el muro del fondo.</span></li>
         <li><span class="lt">D</span><span><b>Mesón doble pastelería</b> sale de la cocina.</span></li>
+      </ol>
+      <h3>Qué cambia en la opción C</h3>
+      <ol class="ch">
+        <li><span class="lt">E</span><span><b>Mesa larga</b> sale de la cocina.</span></li>
+        <li><span class="lt">F</span><span><b>Mesón doble pastelería</b> se corre 41 cm hasta el muro izquierdo y sigue guardando lo suyo: no hace falta comprar un frío.</span></li>
+        <li><span class="lt">G</span><span><b>Mesón doble frío C.F. mármol</b> se corre 41 cm hasta el muro izquierdo. El mesón blanco queda donde está.</span></li>
       </ol>
       <h3>Alturas usadas</h3>
       <table><thead><tr><th>Elemento</th><th>Alto</th></tr></thead><tbody id="hrows"></tbody></table>
@@ -280,11 +286,11 @@ const IT=[
  {n:'Mesón arrocera y horno',k:'oven',r:[305,307.5,61,140],lh:92},
  {n:'Lavamanos',k:'hand',r:[25,414,34,40],lh:90},
  {k:'shelf',el:150,r:[0,140,18,50]},
- {n:'Mesón blanco',k:'table',top:'white',lt:'A',r:[74,390,141,60],r2:[0,125,60,141]},
- {n:'Mesa larga',n2:'Isla (mesa larga)',k:'table',top:'steel2',lt:'B',r:[0,123,41,147],r2:[129.5,125,41,147]},
- {n:'Mesón doble frío',k:'cfrio',lt:'C',r:[41,196,151,80],r2:[70,370,151,80],yaw2:Math.PI},
- {n:'Mesón doble pastelería',k:'pastel',lt:'D',r:[41,126,137,70],r2:null},
- {n:'Estante alto',k:'shelf',el:157,fruit:1,r:[74,436,141,14],r2:null}
+ {n:'Mesón blanco',k:'table',top:'white',lt:'A',r:[74,390,141,60],r2:[0,125,60,141],r3:[74,390,141,60]},
+ {n:'Mesa larga',n2:'Isla (mesa larga)',k:'table',top:'steel2',lt:'B',lt3:'E',r:[0,123,41,147],r2:[129.5,125,41,147],r3:null},
+ {n:'Mesón doble frío',k:'cfrio',lt:'C',lt3:'G',r:[41,196,151,80],r2:[70,370,151,80],yaw2:Math.PI,r3:[0,196,151,80]},
+ {n:'Mesón doble pastelería',k:'pastel',lt:'D',lt3:'F',r:[41,126,137,70],r2:null,r3:[0,126,137,70]},
+ {n:'Estante alto',k:'shelf',el:157,fruit:1,r:[74,436,141,14],r2:null,r3:[74,436,141,14]}
 ];
 const place=(r,bw)=>r&&{x:X(r[0]+r[2]/2),z:Z(r[1]+r[3]/2),yaw:r[2]===bw?0:Math.PI/2};
 function fridge(it,w,d,hg,front,[cols,rows],glass){
@@ -319,6 +325,7 @@ for(const it of IT){
  const w=it.r[2],d=it.r[3];
  it.a=place(it.r,w);it.b=it.r2===undefined?it.a:place(it.r2,w);
  if(it.b&&it.yaw2!==undefined)it.b={...it.b,yaw:it.yaw2};
+ it.c=it.r3===undefined?it.a:place(it.r3,w);it.P=[it.a,it.b,it.c];
  if(it.k==='fridge'){fridge(it,w,d,it.hg,it.front,it.doors,it.glass);it.lh=it.hg+2}
  else if(it.k==='table'){table(it,w,d,it.top);it.lh=it.lh||92}
  else if(it.k==='cfrio'){prep(it,w,d,-1);box(it,55,1.5,34,'board',-w/2+45,90,d/2-22);it.lh=136}
@@ -344,7 +351,8 @@ const FIX=[{t:'Pasaplatos al comedor',p:()=>[X(-T),Math.min(HW,185)+4,Z(259)]},{
  .map(f=>{const e=document.createElement('div');e.className='lab fx';e.textContent=f.t;labs.append(e);return{...f,e,v:new THREE.Vector3()}});
 // people and aisles per plan
 const AIS=[[[41,61,99,65,'65'],[178,164.5,118,31.5,'≈118'],[192,196,104,80,'≈104'],[74,276,118,114,'116'],[215,390,90,57.5,'90']],
- [[129.5,66,41,59,'59','paso'],[60,125,69.5,141,'≈70'],[170.5,164.5,125.5,107.5,'≈126'],[129.5,272,41,98,'≈98'],[221,370,84,77.5,'≈84']]];
+ [[129.5,66,41,59,'59','paso'],[60,125,69.5,141,'≈70'],[170.5,164.5,125.5,107.5,'≈126'],[129.5,272,41,98,'≈98'],[221,370,84,77.5,'≈84']],
+ [[0,61,137,65,'65'],[137,164.5,159,31.5,'≈159'],[151,196,145,80,'≈145'],[74,276,141,114,'116'],[215,390,90,57.5,'90']]];
 const num=s=>parseFloat(String(s).replace(/[^\d,.]/g,'').replace(',','.'));
 const kind=(v,p)=>p?'paso':num(v)>=90?'ok':num(v)>=60?'warn':'bad';
 // people: each one loops through an example shift (work at a station, fetch from a fridge, deliver, wash)
@@ -360,6 +368,12 @@ const ROLES=[[
  [[[85,160],[60,160],9,'Corta y porciona','al mesón blanco',[[85,110]]],[[70,88],[70,61],5,'Lava en el lavadero','al lavadero',[[85,110]]]],
  [[[110,352],[110,370],9,'Arma ceviches','al mesón frío'],[[28,305],[0,305],3,'Entrega en el pasaplatos','al pasaplatos']],
  [[[180,352],[180,370],8,'Arma ensaladas','al mesón frío',[[240,320]]],[[278,250],[296,250],4,'Saca del frío 4 puertas','al frío 4 puertas',[[240,320]]]],
+ [[[287,345],[305,345],9,'Arroz y horno','al mesón arrocera',[[200,330]]],[[278,250],[296,250],4,'Saca del frío 4 puertas','al frío 4 puertas'],[[287,345],[305,345],6,'Arroz y horno','al mesón arrocera'],[[28,312],[0,312],3,'Entrega en el pasaplatos','al pasaplatos',[[200,330]]]]
+],[
+ [[[95,100],[95,126],7,'Emplata postres','a la pastelería',[[205,290],[205,110]]],[[173,88],[173,66],4,'Saca del frío postres','al frío postres'],[[95,100],[95,126],6,'Emplata postres','a la pastelería'],[[28,295],[0,295],3,'Entrega en el pasaplatos','al pasaplatos',[[205,110],[205,290]]]],
+ [[[60,300],[60,276],8,'Arma ensaladas','al mesón frío',[[240,300]]],[[278,225],[296,225],4,'Saca insumos del frío 4 puertas','al frío 4 puertas',[[240,300]]]],
+ [[[130,300],[130,276],9,'Arma ceviches','al mesón frío'],[[28,300],[0,300],3,'Entrega en el pasaplatos','al pasaplatos']],
+ [[[113,372],[113,390],9,'Corta y porciona','al mesón blanco',[[205,110],[205,345]]],[[70,86],[70,61],5,'Lava en el lavadero','al lavadero',[[205,345],[205,110]]]],
  [[[287,345],[305,345],9,'Arroz y horno','al mesón arrocera',[[200,330]]],[[278,250],[296,250],4,'Saca del frío 4 puertas','al frío 4 puertas'],[[287,345],[305,345],6,'Arroz y horno','al mesón arrocera'],[[28,312],[0,312],3,'Entrega en el pasaplatos','al pasaplatos',[[200,330]]]]
 ]];
 const SPD=85,OFF=[0,6,12,3,9];
@@ -397,16 +411,18 @@ const ai=AIS.map(list=>{const b=bag();b.labs=[];for(const[x,y,w,h,v,p]of list){
  scene.add(b.g);return b});
 // interaction state
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let tPlan=0,goal=0;const S={tx:0,ty:50,tz:20,r:1060,th:-.38,ph:.72,fov:35};let cam=null;
+let tPlan=1,goal=0,pFrom=0;const S={tx:0,ty:50,tz:20,r:1060,th:-.38,ph:.72,fov:35};let cam=null;
 const opt={lab:true,ais:true,pp:true,what:true};let moving=!matchMedia('(prefers-reduced-motion: reduce)').matches,tP=0;
 const VIEWS={general:{tx:0,ty:50,tz:20,r:1060,th:-.38,ph:.72,fov:35,fit:1},planta:{tx:0,ty:0,tz:0,r:1750,th:0,ph:.02,fov:18,fit:1},puerta:{tx:X(260),ty:70,tz:Z(170),r:342,th:-.86,ph:1.304,fov:60}};
 function view(name){const v=VIEWS[name],f=v.fit&&camera.aspect<1.25?1.25/camera.aspect:1;
  cam={from:{...S},to:{...v,r:v.r*f},t:reduce?1:0};
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===name))}
-function setPlan(p){goal=p;if(reduce)tPlan=p;document.getElementById('bA').setAttribute('aria-pressed',p===0);document.getElementById('bB').setAttribute('aria-pressed',p===1);
- document.getElementById('state').textContent=p?'Propuesta de Claudia':'Actual'}
+const PN=['Actual','Propuesta de Claudia','Opción C'];
+function setPlan(p){if(p===goal)return;pFrom=tPlan<.5?pFrom:goal;goal=p;tPlan=reduce?1:0;
+ ['bA','bB','bC'].forEach((id,i)=>{const b=document.getElementById(id);if(b)b.setAttribute('aria-pressed',p===i)});
+ document.getElementById('state').textContent=PN[p]}
 function setMode(m){root.classList.toggle('tipo',m==='tipo');document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));theme()}
-document.getElementById('bA').onclick=()=>setPlan(0);document.getElementById('bB').onclick=()=>setPlan(1);
+document.getElementById('bA').onclick=()=>setPlan(0);document.getElementById('bB').onclick=()=>setPlan(1);{const bC=document.getElementById('bC');if(bC)bC.onclick=()=>setPlan(2)}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 document.getElementById('cLab').onchange=e=>opt.lab=e.target.checked;
@@ -456,17 +472,20 @@ function frame(now){
  camera.position.set(S.tx+S.r*Math.sin(S.ph)*Math.sin(S.th),S.ty+S.r*Math.cos(S.ph),S.tz+S.r*Math.sin(S.ph)*Math.cos(S.th));
  camera.lookAt(S.tx,S.ty,S.tz);if(camera.fov!==S.fov){camera.fov=S.fov;camera.updateProjectionMatrix()}
  camera.updateMatrixWorld();
- if(tPlan!==goal)tPlan=clamp(tPlan+Math.sign(goal-tPlan)*dt/1.4,0,1);
- const e=ease(tPlan);
- for(const it of IT){const a=it.a,b=it.b;let vis=1;
-  if(a&&b){it.g.position.set(a.x+(b.x-a.x)*e,a===b?0:Math.sin(Math.PI*e)*28,a.z+(b.z-a.z)*e);it.g.rotation.y=a.yaw+(b.yaw-a.yaw)*e}
-  else{vis=1-e;if(vis!==it.vis)setOp(it,vis)}
+ if(tPlan<1)tPlan=Math.min(1,tPlan+dt/1.4);
+ const e=ease(tPlan),cur=e>.5?goal:pFrom,W8=i=>(i===goal?e:0)+(i===pFrom?1-e:0);
+ for(const it of IT){const a=it.P[pFrom],b=it.P[goal];let vis=1;
+  if(a&&b){const same=a.x===b.x&&a.z===b.z&&a.yaw===b.yaw;it.g.position.set(a.x+(b.x-a.x)*e,same?0:Math.sin(Math.PI*e)*28,a.z+(b.z-a.z)*e);it.g.rotation.y=a.yaw+(b.yaw-a.yaw)*e}
+  else if(a){vis=1-e;it.g.position.set(a.x,0,a.z);it.g.rotation.y=a.yaw}
+  else if(b){vis=e;it.g.position.set(b.x,0,b.z);it.g.rotation.y=b.yaw}
+  else vis=0;
+  if(vis!==it.vis)setOp(it,vis);
   it.vis=vis;
-  if(it.el2){const t=(it.lt?`<b>${it.lt}</b>`:'')+(it.n2&&e>.5?it.n2:it.n);if(t!==it.txt){it.el2.innerHTML=t;it.txt=t;it.el2._w=0}
+  if(it.el2){const L=cur===2?it.lt3:it.lt,t=(L?`<b>${L}</b>`:'')+(it.n2&&cur===1?it.n2:it.n);if(t!==it.txt){it.el2.innerHTML=t;it.txt=t;it.el2._w=0}
    lp.set(it.g.position.x,it.g.position.y+it.lh+6,it.g.position.z);put(it.el2,lp,opt.lab&&vis>.05,vis)}}
  for(const f of FIX){f.v.set(...f.p());put(f.e,f.v,opt.lab)}
  if(moving)tP+=dt;
- pp.forEach((b,i)=>{const s=(i?e:1-e)*(opt.pp?1:0);b.g.visible=s>.01;
+ pp.forEach((b,i)=>{const s=W8(i)*(opt.pp?1:0);b.g.visible=s>.01;
   for(const P of b.ps){const st=P.st=at(P.role,tP);
    P.g.position.set(X(st.x),0,Z(st.y));
    let dh=Math.atan2(st.fx,st.fy)-P.h;dh=Math.atan2(Math.sin(dh),Math.cos(dh));P.h+=dh*Math.min(1,dt*9);P.g.rotation.y=P.h;
@@ -478,10 +497,10 @@ function frame(now){
   for(let a=0;a<b.ps.length;a++)for(let c=a+1;c<b.ps.length;c++){const A=b.ps[a].st,C=b.ps[c].st;
    if((A.walk||C.walk)&&Math.hypot(A.x-C.x,A.y-C.y)<50)b.ps[a].near=b.ps[c].near=true}
   for(const P of b.ps)P.rm.opacity=P.near?.9*s:0});
- ai.forEach((b,i)=>{const s=i?e:1-e,v=opt.ais?s:0;if(v!==b.v){setOp(b,v);b.v=v}for(const[el,p]of b.labs)put(el,p,v>.5,v)});
+ ai.forEach((b,i)=>{const s=W8(i),v=opt.ais?s:0;if(v!==b.v){setOp(b,v);b.v=v}for(const[el,p]of b.labs)put(el,p,v>.5,v)});
  flush();renderer.render(scene,camera);requestAnimationFrame(frame);
 }
-const h=location.hash.slice(1);if(h==='propuesta'){setPlan(1);tPlan=1}
+const h=location.hash.slice(1);if(h==='propuesta'||h==='opcion-c'){setPlan(h==='propuesta'?1:2);tPlan=1}
 requestAnimationFrame(frame);
 }
 try{if(!window.THREE)throw new Error('lib');main()}catch(err){msg.hidden=false;msg.textContent=err.message==='lib'?'No se pudo cargar la librería 3D. Revisa la conexión y vuelve a cargar la página.':'Este navegador no pudo dibujar la maqueta 3D (WebGL desactivado). El plano 2D tiene la misma información.';console.error(err)}

@@ -33,12 +33,12 @@ h3{font-size:19px;font-weight:600}
 .kpi .v{font:600 clamp(24px,2.6vw,32px)/1.1 "IBM Plex Sans Condensed",sans-serif;white-space:nowrap;margin-top:2px;font-variant-numeric:tabular-nums}
 .kpi .v small{font-size:.55em;font-weight:500;color:var(--mute)}
 .kpi .v i{font-style:normal;color:var(--mute);font-weight:400;padding:0 5px}
-.kpi .d{font-size:14px;margin-top:2px}
+.kpi .d{font-size:14px;margin-top:2px}.kpi .c3{font-size:13.5px;color:var(--mute);margin-top:3px}.kpi .c3 b{color:var(--ink);font-weight:600}
 .up{color:var(--ok)}.down{color:var(--bad)}
 .tools{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:18px;font-size:14px;color:var(--mute)}
 .tools label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;min-height:36px;color:var(--ink)}
 .tools input{width:18px;height:18px;accent-color:var(--ink);margin:0}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:8px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:8px}
 .sheet{margin:0;background:var(--paper);border:1px solid var(--rule);padding:14px 14px 8px}
 .sheet header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:6px}
 .sheet header p{margin:0;font-size:14px;color:var(--mute)}
@@ -102,13 +102,13 @@ svg g[data-tip]{cursor:help}
 @media(max-width:1000px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>:first-child{grid-column:1/-1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(2){border-right:0}.kpi:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
 @media(max-width:860px){.plans,.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.find{font-size:17px}.kpis{grid-template-columns:minmax(0,1fr)}.kpi{border-right:0;border-bottom:1px solid var(--rule)}.kpi:last-child{border-bottom:0}table{font-size:13px}th,td{padding:5px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td:first-child{font-weight:600}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400;text-align:left}.stack td:first-child::before{content:none}}
-@media print{:root{color-scheme:light}@page{size:A4 landscape;margin:7mm}body{background:#fff}.band{padding:0}.wrap{max-width:none}h1{font-size:24px}.find{font-size:12px;margin-top:3px;max-width:none}.block{font-size:10px}.block span{padding:1px 6px}.head{padding-bottom:4px;gap:10px}.kpis{margin-top:2.5mm;grid-template-columns:repeat(4,1fr)}.kpi{padding:2px 10px;border-bottom:0!important;border-right:1px solid var(--rule)!important}.kpi:last-child{border-right:0!important}.kpi .l,.kpi .d{font-size:9.5px}.kpi .v{font-size:16px}.tools{display:none}.plans{grid-template-columns:1fr 1fr;margin-top:2.5mm;gap:5mm}.sheet{padding:3px 8px 2px;border-color:#ccc}.sheet h3{font-size:13px}.sheet header{padding-bottom:2px}.sheet header p{font-size:10px}.sheet svg{max-height:122mm;min-width:0;margin-top:0}.legend{margin-top:1.5mm;font-size:9.5px;gap:2px 14px}.legend i,.sw{width:14px;height:10px}.legend .lt,.legend .mk{width:14px;height:14px;font-size:9px}.tables{break-before:page}.grid3{grid-template-columns:1fr 1.25fr 1fr;gap:6mm}h2{font-size:16px;margin-bottom:4px}table{font-size:10px;line-height:1.3}th{font-size:10px;padding:2px 4px}td{padding:2px 4px}.changes li,ol.notes li{font-size:10.5px;grid-template-columns:20px 1fr}.lt,.mk{width:16px;height:16px;font-size:9px}.changes,ol.notes{gap:4px}.small{font-size:9.5px}.mt{margin-top:10px}}
+@media print{:root{color-scheme:light}@page{size:A4 landscape;margin:7mm}body{background:#fff}.band{padding:0}.wrap{max-width:none}h1{font-size:24px}.find{font-size:12px;margin-top:3px;max-width:none}.block{font-size:10px}.block span{padding:1px 6px}.head{padding-bottom:4px;gap:10px}.kpis{margin-top:2.5mm;grid-template-columns:repeat(4,1fr)}.kpi{padding:2px 10px;border-bottom:0!important;border-right:1px solid var(--rule)!important}.kpi:last-child{border-right:0!important}.kpi .l,.kpi .d{font-size:9.5px}.kpi .v{font-size:16px}.tools{display:none}.plans{grid-template-columns:1fr 1fr 1fr;margin-top:2.5mm;gap:5mm}.sheet{padding:3px 8px 2px;border-color:#ccc}.sheet h3{font-size:13px}.sheet header{padding-bottom:2px}.sheet header p{font-size:10px}.sheet svg{max-height:122mm;min-width:0;margin-top:0}.legend{margin-top:1.5mm;font-size:9.5px;gap:2px 14px}.legend i,.sw{width:14px;height:10px}.legend .lt,.legend .mk{width:14px;height:14px;font-size:9px}.tables{break-before:page}.grid3{grid-template-columns:1fr 1.25fr 1fr;gap:6mm}h2{font-size:16px;margin-bottom:4px}table{font-size:10px;line-height:1.3}th{font-size:10px;padding:2px 4px}td{padding:2px 4px}.changes li,ol.notes li{font-size:10.5px;grid-template-columns:20px 1fr}.lt,.mk{width:16px;height:16px;font-size:9px}.changes,ol.notes{gap:4px}.small{font-size:9.5px}.mt{margin-top:10px}}
 </style>
 
 <section class="band"><div class="wrap">
   <div class="head">
     <div>
-      <h1>Distribución de la cocina: actual y propuesta</h1>
+      <h1>Distribución de la cocina: actual y propuestas</h1>
       <p class="find" id="find"></p>
       <p class="go"><a href="maqueta-3d.html">Ver la cocina en 3D →</a></p>
     </div>
@@ -135,6 +135,10 @@ svg g[data-tip]{cursor:help}
       <header><h3>Propuesta de Claudia (boceto ②)</h3><p>Isla al centro, mesón doble frío al fondo</p></header>
       <div class="scroll"><svg id="p2" role="img" aria-label="Propuesta de transformación de la cocina"></svg></div>
     </figure>
+    <figure class="sheet">
+      <header><h3>Opción C: sale la mesa larga</h3><p>Mesones dobles corridos al muro, sin comprar frío</p></header>
+      <div class="scroll"><svg id="p3" role="img" aria-label="Opción C: sale la mesa larga y los mesones dobles se corren al muro izquierdo"></svg></div>
+    </figure>
   </div>
 
   <div class="legend">
@@ -152,22 +156,24 @@ svg g[data-tip]{cursor:help}
 
 <section class="band tables"><div class="wrap grid3">
   <div>
-    <h2>Qué cambia</h2>
+    <h2>Qué cambia en la propuesta de Claudia</h2>
     <ol class="changes" id="changes"></ol>
+    <h2 class="mt">Qué cambia en la opción C</h2>
+    <ol class="changes" id="changesC"></ol>
     <h2 class="mt">Confirmado con Claudia</h2>
     <ol class="notes" id="notes"></ol>
   </div>
   <div>
     <h2>Equipos</h2>
     <div class="scroll"><table class="stack">
-      <thead><tr><th>Equipo</th><th>Medida</th><th>Actual</th><th>Propuesta</th></tr></thead>
+      <thead><tr><th>Equipo</th><th>Medida</th><th>Actual</th><th>Propuesta</th><th>Opción C</th></tr></thead>
       <tbody id="eqrows"></tbody>
     </table></div>
   </div>
   <div>
     <h2>Pasillos</h2>
     <div class="scroll"><table>
-      <thead><tr><th>Entre</th><th class="n">Actual</th><th class="n">Propuesta</th></tr></thead>
+      <thead><tr><th>Entre</th><th class="n">Actual</th><th class="n">Propuesta</th><th class="n">C</th></tr></thead>
       <tbody id="airows"></tbody>
     </table></div>
     <p class="small">Referencia habitual en cocinas profesionales: unos 90 cm para trabajar con paso detrás y 120 cm donde se cruzan dos personas. Sin ≈, medida de Claudia; con ≈, calculada sobre el plano. La isla no tiene cota de izquierda a derecha, así que sus pasillos laterales son aproximados.</p>
@@ -207,7 +213,16 @@ const PLANS={
   {n:['Estante 50'],x:0,y:140,w:18,h:50,t:'over',rot:1,halo:1}
  ],dims:[],
  aisles:[[129.5,66,41,59,'59','paso'],[60,125,69.5,141,'≈70'],[170.5,164.5,125.5,107.5,'≈126'],[129.5,272,41,98,'≈98'],[221,370,84,77.5,'≈84']],
- marks:[],people:[[95,150],[192,215],[110,356],[180,356],[287,330]]}
+ marks:[],people:[[95,150],[192,215],[110,356],[180,356],[287,330]]},
+ p3:{els:[
+  {n:['Mesón doble pastelería','corre 41 cm'],x:0,y:126,w:137,h:70,t:'meson',d:'137 × 70',work:1,lt:'F'},
+  {n:['Mesón doble frío','C.F. mármol'],x:0,y:196,w:151,h:80,t:'frio',d:'151 × 80',work:1,lt:'G'},
+  {n:['Mesón blanco'],x:74,y:390,w:141,h:60,t:'meson',d:'141 × 60',dy:-7,work:1},
+  {n:['Estante alto · h 157'],x:74,y:436,w:141,h:14,t:'over',halo:1},
+  {n:['Estante 50'],x:0,y:140,w:18,h:50,t:'over',rot:1,halo:1,d:''}
+ ],dims:[['src',0,381,305,381,'305']],
+ aisles:[[0,61,137,65,'65'],[137,164.5,159,31.5,'≈159'],[151,196,145,80,'≈145'],[74,276,141,114,'116'],[215,390,90,57.5,'90']],
+ marks:[],people:[[95,95],[60,302],[130,302],[113,366],[287,330]]}
 };
 const CHANGES=[
  ['A','Mesón blanco','pasa del muro del fondo al muro izquierdo, bajo el lavadero.'],
@@ -215,27 +230,34 @@ const CHANGES=[
  ['C','Mesón doble frío C.F. mármol','sale del centro y se apoya en el muro del fondo.'],
  ['D','Mesón doble pastelería','sale de la cocina; su lugar queda como piso libre.']
 ];
+const CHANGES_C=[
+ ['E','Mesa larga','sale de la cocina; es el mueble más simple, no enfría ni guarda nada.'],
+ ['F','Mesón doble pastelería','se corre 41 cm hasta el muro izquierdo y sigue guardando lo suyo: no hace falta comprar un frío.'],
+ ['G','Mesón doble frío C.F. mármol','se corre 41 cm hasta el muro izquierdo; el pasillo frente al frío 4 puertas pasa de ≈104 a ≈145 cm.'],
+ ['','Lo que no resuelve:','el pasillo del lavadero sigue en 65 cm y el mesón blanco sigue en el fondo, a un metro del pasaplatos.']
+];
 const EQ=[
- ['Lavadero doble','140 × 61','Muro superior','Igual'],
- ['Frío postres','67 × 66','Muro superior','Igual'],
- ['Frío desayuno','66 × 67','Esquina superior derecha','Igual'],
- ['Congelador helados','57 × 54','Muro derecho','Igual'],
- ['Frío 4 puertas C.F.','70 × 119','Muro derecho','Igual'],
- ['Mesón arrocera y horno','61 × 140','Muro derecho, hasta el fondo','Igual'],
- ['Mesón doble pastelería','137 × 70','Centro','Sale de la cocina'],
- ['Mesón doble frío C.F. mármol','151 × 80','Centro','Muro del fondo'],
- ['Mesón blanco','141 × 60','Muro del fondo','Muro izquierdo'],
- ['Mesa larga','41 × 147','Muro izquierdo','Isla al centro'],
- ['Estante alto','altura 157','Sobre el mesón blanco','No aparece'],
- ['Estante','50','Muro izquierdo','Igual'],
- ['Lavamanos','34 × 40','Esquina inferior izquierda','Igual']
+ ['Lavadero doble','140 × 61','Muro superior','Igual','Igual'],
+ ['Frío postres','67 × 66','Muro superior','Igual','Igual'],
+ ['Frío desayuno','66 × 67','Esquina superior derecha','Igual','Igual'],
+ ['Congelador helados','57 × 54','Muro derecho','Igual','Igual'],
+ ['Frío 4 puertas C.F.','70 × 119','Muro derecho','Igual','Igual'],
+ ['Mesón arrocera y horno','61 × 140','Muro derecho, hasta el fondo','Igual','Igual'],
+ ['Mesón doble pastelería','137 × 70','Centro','Sale de la cocina','Corre 41 cm al muro izquierdo'],
+ ['Mesón doble frío C.F. mármol','151 × 80','Centro','Muro del fondo','Corre 41 cm al muro izquierdo'],
+ ['Mesón blanco','141 × 60','Muro del fondo','Muro izquierdo','Igual'],
+ ['Mesa larga','41 × 147','Muro izquierdo','Isla al centro','Sale de la cocina'],
+ ['Estante alto','altura 157','Sobre el mesón blanco','No aparece','Igual'],
+ ['Estante','50','Muro izquierdo','Igual','Igual'],
+ ['Lavamanos','34 × 40','Esquina inferior izquierda','Igual','Igual']
 ];
 const AI=[
- ['Lavadero o frío postres y el mesón del centro','65','59 pasadizo'],
- ['Mesón del centro y frío 4 puertas','≈104','≈126'],
- ['Mesón blanco y mesón del centro','116','≈70'],
- ['Isla y mesón doble frío','','≈98'],
- ['Mesón del fondo y mesón arrocera','90','≈84']
+ ['Lavadero o frío postres y el mesón del centro','65','59 pasadizo','65'],
+ ['Mesón pastelería y frío 4 puertas','≈118','','≈159'],
+ ['Mesón del centro y frío 4 puertas','≈104','≈126','≈145'],
+ ['Mesón blanco y mesón del centro','116','≈70','116'],
+ ['Isla y mesón doble frío','','≈98',''],
+ ['Mesón del fondo y mesón arrocera','90','≈84','90']
 ];
 const NOTES=[
  'El frío postres va pegado al lavadero doble, sin espacio entre ambos.',
@@ -319,28 +341,29 @@ function draw(id){
   p.aisles.map(aisle).join('')+walls()+BASE.concat(p.els).map(el).join('').replaceAll('url(#hatch)',`url(#hatch-${id})`)+p.dims.map(dim).join('')+p.people.map(person).join('')+p.marks.map(m=>mark(...m)).join('');
  svg.querySelectorAll('.hatch').forEach(r=>r.style.fill=`url(#hatch-${id})`);
 }
-draw('p1');draw('p2');
+draw('p1');draw('p2');draw('p3');
 const room=W*(H+yb(W))/2;
 const stats=id=>{const els=BASE.concat(PLANS[id].els),floor=els.filter(e=>!['over','gap','out'].includes(e.t));
  const occ=floor.reduce((a,e)=>a+e.w*e.h,0),work=els.filter(e=>e.work).reduce((a,e)=>a+e.w*e.h,0);
  const aisles=PLANS[id].aisles.filter(a=>!a[5]).map(a=>num(a[4]));
  return {free:room-occ,work,people:PLANS[id].people.length,min:Math.min(...aisles)};};
-const A=stats('p1'),B=stats('p2');
+const A=stats('p1'),B=stats('p2'),Cc=stats('p3');
 const sgn=v=>(v>0?'+':'−')+m2(Math.abs(v));
 const K=[
- ['Piso libre',`${m2(A.free)}<i>→</i>${m2(B.free)} <small>m²</small>`,B.free-A.free,`${sgn(B.free-A.free)} m² en la propuesta`],
- ['Superficie de mesón',`${m2(A.work)}<i>→</i>${m2(B.work)} <small>m²</small>`,B.work-A.work,`${sgn(B.work-A.work)} m² en la propuesta`],
- ['Personas trabajando',`${A.people}<i>→</i>${B.people}`,B.people-A.people,'la misma dotación'],
- ['Pasillo de trabajo más angosto',`${A.min}<i>→</i>${B.min} <small>cm</small>`,0,'los dos bajo 90; sin contar el pasadizo']
+ ['Piso libre',`${m2(A.free)}<i>→</i>${m2(B.free)} <small>m²</small>`,B.free-A.free,`${sgn(B.free-A.free)} m² en la propuesta`,`Opción C: <b>${m2(Cc.free)} m²</b> (${sgn(Cc.free-A.free)})`],
+ ['Superficie de mesón',`${m2(A.work)}<i>→</i>${m2(B.work)} <small>m²</small>`,B.work-A.work,`${sgn(B.work-A.work)} m² en la propuesta`,`Opción C: <b>${m2(Cc.work)} m²</b> (${sgn(Cc.work-A.work)})`],
+ ['Personas trabajando',`${A.people}<i>→</i>${B.people}`,B.people-A.people,'la misma dotación',`Opción C: <b>${Cc.people}</b>`],
+ ['Pasillo frente al frío 4 puertas',`≈104<i>→</i>≈126 <small>cm</small>`,1,'pasa los 120: se cruzan dos personas','Opción C: <b>≈145 cm</b>']
 ];
-document.getElementById('kpis').innerHTML=K.map(([l,v,d,t])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d ${d>0?'up':d<0?'down':''}">${esc(t)}</div></div>`).join('');
-document.getElementById('find').textContent=`La propuesta libera ${m2(B.free-A.free)} m² de piso, justo lo que ocupaba el mesón doble pastelería que sale, y el pasillo frente al frío 4 puertas pasa de ≈104 a ≈126 cm, con la misma dotación de 5 personas. A cambio, la cocina pierde esa misma superficie de mesón y el pasillo junto al mesón blanco baja de 116 a ≈70 cm.`;
-document.getElementById('changes').innerHTML=CHANGES.map(([l,n,t])=>`<li><span class="lt">${l}</span><span><b>${esc(n)}</b> ${esc(t)}</span></li>`).join('');
+document.getElementById('kpis').innerHTML=K.map(([l,v,d,t,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d ${d>0?'up':d<0?'down':''}">${esc(t)}</div><div class="c3">${c}</div></div>`).join('');
+document.getElementById('find').textContent=`La propuesta libera ${m2(B.free-A.free)} m² de piso, justo lo que ocupaba el mesón doble pastelería que sale, y el pasillo frente al frío 4 puertas pasa de ≈104 a ≈126 cm, con la misma dotación de 5 personas. A cambio, la cocina pierde esa misma superficie de mesón y el pasillo junto al mesón blanco baja de 116 a ≈70 cm. La opción C saca la mesa larga en vez del mesón pastelería: libera ${m2(Cc.free-A.free)} m², deja el pasillo frente al frío 4 puertas en ≈145 cm y no obliga a comprar un frío, pero mantiene el lavadero en 65 cm.`;
+const chg=L=>L.map(([l,n,t])=>`<li><span class="lt"${l?'':' style="visibility:hidden"'}>${l||'·'}</span><span><b>${esc(n)}</b> ${esc(t)}</span></li>`).join('');
+document.getElementById('changes').innerHTML=chg(CHANGES);document.getElementById('changesC').innerHTML=chg(CHANGES_C);
 document.getElementById('eqrows').innerHTML=EQ.map(r=>{
  const out=r[3]==='No aparece'||r[3]==='Sale de la cocina',same=r[3]==='Igual';
- return `<tr><td data-l="Equipo">${esc(r[0])}</td><td class="n" data-l="Medida">${esc(r[1])}</td><td data-l="Actual">${esc(r[2])}</td><td data-l="Propuesta" class="${out?'no':same?'':'chg'}">${esc(r[3])}</td></tr>`}).join('');
+ return `<tr><td data-l="Equipo">${esc(r[0])}</td><td class="n" data-l="Medida">${esc(r[1])}</td><td data-l="Actual">${esc(r[2])}</td><td data-l="Propuesta" class="${out?'no':same?'':'chg'}">${esc(r[3])}</td><td data-l="Opción C" class="${r[4]==='Sale de la cocina'?'no':r[4]==='Igual'?'':'chg'}">${esc(r[4])}</td></tr>`}).join('');
 const cell=v=>v?`<td class="n c-${kind(v,/pasadizo/.test(v))}">${esc(v)}</td>`:'<td class="n no">—</td>';
-document.getElementById('airows').innerHTML=AI.map(r=>`<tr><td>${esc(r[0])}</td>${cell(r[1])}${cell(r[2])}</tr>`).join('');
+document.getElementById('airows').innerHTML=AI.map(r=>`<tr><td>${esc(r[0])}</td>${cell(r[1])}${cell(r[2])}${cell(r[3])}</tr>`).join('');
 document.getElementById('notes').innerHTML=NOTES.map((t,i)=>`<li><span class="mk">${i+1}</span><span>${esc(t)}</span></li>`).join('');
 const plans=document.getElementById('plans');
 document.getElementById('tAis').addEventListener('change',e=>plans.classList.toggle('noaisles',!e.target.checked));
