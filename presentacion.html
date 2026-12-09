@@ -140,6 +140,21 @@ ol.ch3 li{display:grid;grid-template-columns:1.7em 1fr;gap:.5em;line-height:1.3}
 .area .tot{margin-top:.8em;font-size:1.1em}.area .tot b{font:700 2.2em/1 var(--head);margin-right:.15em}
 .area.cf .tot b{color:var(--inf)}
 .verdict{margin:1.4em 0 0;font-size:1.25em;line-height:1.35;max-width:46em;border-left:.25em solid var(--inf);padding-left:.8em;font-weight:600}
+/* dia */
+.tl{margin-top:2em;position:relative}
+.tl-grid{position:absolute;left:9em;right:0;top:0;bottom:2em;pointer-events:none}
+.tl-grid i{position:absolute;top:0;bottom:0;border-left:1px dashed var(--rule)}
+.lane{display:grid;grid-template-columns:9em 1fr;align-items:center;margin-bottom:.9em}
+.who{font:700 1.25em var(--head)}.who.cf{color:var(--inf)}
+.track{position:relative;height:3.4em}
+.sg{position:absolute;top:0;bottom:0;border-radius:.4em;display:flex;flex-direction:column;justify-content:center;padding:0 .9em;color:#fff;font-size:1em;line-height:1.2;white-space:nowrap;overflow:hidden}
+.sg b{font:700 1.05em var(--head)}
+.sg.pa{background:linear-gradient(90deg,var(--ink) 0,var(--ink) 80%,rgba(17,21,28,.35) 100%)}
+.sg.cfr{background:linear-gradient(90deg,rgba(193,18,31,.35) 0,var(--inf) 7%,var(--inf) 100%);padding-left:2.4em}
+.ticks{height:2em}.ticks span{position:absolute;top:.3em;transform:translateX(-50%);font:700 .85em var(--head);color:var(--mute);white-space:nowrap}
+.ticks span:last-child{transform:translateX(-100%)}.ticks span:first-child{transform:none}
+.ask.day{grid-template-columns:1fr 1fr;max-width:none;margin-top:1.8em}
+.ask.day .n{font-size:2.6em;line-height:1;color:var(--ink)}.ask.day .n.cfn{color:var(--inf)}
 svg .wall{fill:var(--wall)}
 svg .eq{stroke:var(--ink);stroke-width:1}
 svg .frio{fill:var(--frio)}
@@ -188,7 +203,8 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
  h1{font-size:2.6em}h2{font-size:1.75em}.lead{font-size:1.1em}.when{font-size:4.5em}
  .body{flex-direction:column;gap:1.4em}
  .plan svg{width:100%;height:auto;flex:none}
- .steps,.ask,.cols2{grid-template-columns:1fr;gap:1.2em}.or{grid-column:auto;margin:0}
+ .steps,.ask,.cols2,.ask.day{grid-template-columns:1fr;gap:1.2em}
+ .lane{grid-template-columns:5.5em 1fr}.tl-grid{left:5.5em}.sg{white-space:normal;font-size:.8em;padding:0 .5em}.sg.cfr{padding-left:1em}.ticks span{font-size:.7em}.ticks span:nth-child(even){display:none}.or{grid-column:auto;margin:0}
  .nav{display:none}.src{margin-top:1.2em}
  .big{flex:none}.big .n{font-size:5.4em}.duo .n{font-size:2.2em}.bars span{white-space:normal;font-size:.92em}
  .stage{flex:none;height:62vh;max-height:520px;min-height:340px}.side3{flex:none;font-size:1em}.hint{right:12px}.lab{font-size:11px;padding:1px 4px}
@@ -251,6 +267,22 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
   </div>
   <p class="verdict">El cuarto frío hace casi el doble de platos que pastelería con menos de la mitad de los equipos.</p>
   <p class="src">Equipos según Claudia, diciembre 2026. Platos y venta neta sin IVA de FNS, noviembre 2026, Restaurant Bidasoa.</p>
+</section>
+
+<section class="slide" id="sday">
+  <p class="kick">Situación actual · Funcionamiento diario</p>
+  <h2>Quién está a cargo de la cocina durante el día</h2>
+  <div class="tl">
+    <div class="tl-grid"><i style="left:0.00%"></i><i style="left:11.11%"></i><i style="left:22.22%"></i><i style="left:33.33%"></i><i style="left:44.44%"></i><i style="left:55.56%"></i><i style="left:66.67%"></i><i style="left:77.78%"></i><i style="left:88.89%"></i><i style="left:100.00%"></i></div>
+    <div class="lane"><span class="who">Pastelería</span><div class="track"><div class="sg pa" style="left:0;width:27.78%"><b>6:00 a 10–11 h</b> Desayuno</div></div></div>
+    <div class="lane"><span class="who cf">Cuarto frío</span><div class="track"><div class="sg cfr" style="left:22.22%;width:77.78%"><b>10–11 h a 12 medianoche</b> Servicio diario, incluidos los postres</div></div></div>
+    <div class="lane"><span class="who"></span><div class="track ticks"><span style="left:0.00%">6:00</span><span style="left:11.11%">8:00</span><span style="left:22.22%">10:00</span><span style="left:33.33%">12:00</span><span style="left:44.44%">14:00</span><span style="left:55.56%">16:00</span><span style="left:66.67%">18:00</span><span style="left:77.78%">20:00</span><span style="left:100.00%">12 medianoche</span></div></div>
+  </div>
+  <div class="ask day">
+    <div><div class="n">4–5 h</div><p><b>Pastelería:</b> el desayuno, de 6:00 a 10–11 h. El achique y la organización se harían abajo, en el piso −1.</p></div>
+    <div><div class="n cfn">13–14 h</div><p><b>Cuarto frío:</b> desde las 10–11 h y hasta las 12 de la noche está a cargo del servicio diario, también de los postres.</p></div>
+  </div>
+  <p class="src">Horarios según Claudia, diciembre 2026.</p>
 </section>
 
 <section class="slide" id="s2">
@@ -378,7 +410,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
   <span class="t">Proyecto cocina cuarto frío 2027</span>
   <button id="full" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
   <button id="prev" aria-label="Anterior">‹</button>
-  <span class="c" id="count">1 / 8</span>
+  <span class="c" id="count">1 / 9</span>
   <button id="next" aria-label="Siguiente">Siguiente ›</button>
 </nav>
 
