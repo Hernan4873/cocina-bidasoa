@@ -221,7 +221,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
     <b>Objetivo</b>
     <p>Obtener la aprobación para renovar la distribución del cuarto frío, de modo que aprovechemos todo el espacio disponible de forma eficiente y alineada con nuestra operación.</p>
   </div>
-  <p class="src">Diciembre 2026 · Medidas de los bocetos de Claudia</p>
+  <p class="src">Diciembre 2026 · Medidas de los bocetos de la cocina</p>
 </section>
 
 <section class="slide" id="sv">
@@ -266,7 +266,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
     </div>
   </div>
   <p class="verdict">El cuarto frío hace casi el doble de platos que pastelería con menos de la mitad de los equipos.</p>
-  <p class="src">Equipos según Claudia, diciembre 2026. Platos y venta neta sin IVA de FNS, noviembre 2026, Restaurant Bidasoa.</p>
+  <p class="src">Equipos informados por cocina, diciembre 2026. Platos y venta neta sin IVA de FNS, noviembre 2026, Restaurant Bidasoa.</p>
 </section>
 
 <section class="slide" id="sday">
@@ -282,7 +282,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
     <div><div class="n">4–5 h</div><p><b>Pastelería:</b> el desayuno, de 6:00 a 10–11 h. El achique y la organización se harían abajo, en el piso −1.</p></div>
     <div><div class="n cfn">13–14 h</div><p><b>Cuarto frío:</b> desde las 10–11 h y hasta las 12 de la noche está a cargo del servicio diario, también de los postres.</p></div>
   </div>
-  <p class="src">Horarios según Claudia, diciembre 2026.</p>
+  <p class="src">Horarios informados por cocina, diciembre 2026.</p>
 </section>
 
 <section class="slide" id="s2">
@@ -855,7 +855,7 @@ const VIEWS={general:{tx:0,ty:50,tz:20,r:950,th:-.38,ph:.72,fov:35,fit:1},planta
 function view(name){const v=VIEWS[name],f=v.fit&&camera.aspect<1.25?1.25/camera.aspect:1;
  cam={from:{...S},to:{...v,r:v.r*f},t:reduce?1:0};
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===name))}
-const PN=['Actual','Propuesta de Claudia','Opción C'];
+const PN=['Actual','Propuesta','Opción C'];
 function setPlan(p){if(p===goal)return;pFrom=tPlan<.5?pFrom:goal;goal=p;tPlan=reduce?1:0;
  ['bA','bB','bC'].forEach((id,i)=>{const b=document.getElementById(id);if(b)b.setAttribute('aria-pressed',p===i)});
  document.getElementById('state').textContent=PN[p]}

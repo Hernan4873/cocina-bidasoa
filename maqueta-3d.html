@@ -85,7 +85,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 
   <div class="bar">
     <div class="seg big" role="group" aria-label="Distribución">
-      <button id="bA" aria-pressed="true">Actual</button><button id="bB" aria-pressed="false">Propuesta de Claudia</button><button id="bC" aria-pressed="false">Opción C</button>
+      <button id="bA" aria-pressed="true">Actual</button><button id="bB" aria-pressed="false">Propuesta</button><button id="bC" aria-pressed="false">Opción C</button>
     </div>
     <div class="seg" role="group" aria-label="Vista">
       <button data-v="general" aria-pressed="true">Vista general</button><button data-v="planta" aria-pressed="false">Planta</button><button data-v="puerta" aria-pressed="false">Desde la puerta</button>
@@ -141,7 +141,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
         <li>El <b>mesón blanco</b> es una mesa de acero con tabla blanca, con repisas de fruta encima y una ventana interior atrás.</li>
         <li>Muros de cerámica blanca, piso de baldosa beige y ventanas altas sobre el frío 4 puertas y el mesón arrocera.</li>
       </ul>
-      <h3>Confirmado con Claudia</h3>
+      <h3>Medidas confirmadas</h3>
       <ul class="ph q">
         <li>No hay paso hacia la cocina caliente al fondo: todo está en los bocetos. El frío postres va pegado al lavadero doble y el muro del fondo es recto.</li>
         <li>En la propuesta, el mesón doble frío va contra el ventanal que separa caliente y frío, con las puertas hacia la isla. Ojo con su altura: arriba hay repisas.</li>
@@ -149,7 +149,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       </ul>
     </div>
     <div>
-      <h2>Qué cambia en la propuesta de Claudia</h2>
+      <h2>Qué cambia en la propuesta</h2>
       <ol class="ch">
         <li><span class="lt">A</span><span><b>Mesón blanco</b> pasa del muro del fondo al muro izquierdo, bajo el lavadero.</span></li>
         <li><span class="lt">B</span><span><b>Mesa larga</b> pasa al centro como isla, a 59 cm del frío postres.</span></li>
@@ -417,7 +417,7 @@ const VIEWS={general:{tx:0,ty:50,tz:20,r:1060,th:-.38,ph:.72,fov:35,fit:1},plant
 function view(name){const v=VIEWS[name],f=v.fit&&camera.aspect<1.25?1.25/camera.aspect:1;
  cam={from:{...S},to:{...v,r:v.r*f},t:reduce?1:0};
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===name))}
-const PN=['Actual','Propuesta de Claudia','Opción C'];
+const PN=['Actual','Propuesta','Opción C'];
 function setPlan(p){if(p===goal)return;pFrom=tPlan<.5?pFrom:goal;goal=p;tPlan=reduce?1:0;
  ['bA','bB','bC'].forEach((id,i)=>{const b=document.getElementById(id);if(b)b.setAttribute('aria-pressed',p===i)});
  document.getElementById('state').textContent=PN[p]}
